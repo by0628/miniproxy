@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniProxy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <section class="card sub-card">
+      <div class="row">
+        <input id="sub-url" type="url" placeholder="粘贴机场 YAML 订阅链接" spellcheck="false" />
+        <button id="btn-sub" class="btn">刷新</button>
+      </div>
+      <div id="status" class="status">准备就绪</div>
+    </section>
+
+    <section class="card control-card">
+      <button id="btn-toggle" class="btn-power">
+        <span class="power-dot"></span>
+        <span id="power-label">开启系统代理</span>
+      </button>
+      <div class="speed-bar">
+        <div class="speed-item">
+          <span class="speed-label">↑</span>
+          <span id="speed-up" class="mono">0.0 KB/s</span>
+        </div>
+        <div class="speed-item">
+          <span class="speed-label">↓</span>
+          <span id="speed-down" class="mono">0.0 KB/s</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="nodes-section">
+      <div class="nodes-header">
+        <span id="group-name" class="group-label">节点列表</span>
+        <div class="actions">
+          <button id="btn-test" class="btn btn-sm">测速</button>
+          <button id="btn-fastest" class="btn btn-sm btn-accent">一键选最快</button>
+        </div>
+      </div>
+      <div id="node-list" class="node-list">
+        <div class="empty">请先导入订阅并开启代理</div>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
