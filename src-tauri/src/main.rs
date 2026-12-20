@@ -236,7 +236,7 @@ fn main() {
                 cleanup_proxy(&state.proxy_backup);
                 if let Ok(mut proc_guard) = state.process.lock() {
                     proc_guard.take();
-                }
+                };
             }
         });
 }

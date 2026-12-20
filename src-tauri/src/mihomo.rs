@@ -54,7 +54,7 @@ impl MihomoProcess {
 
         let job = unsafe { CreateJobObjectW(std::ptr::null(), std::ptr::null()) };
         if !job.is_null() {
-            let mut info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+            let mut info: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = unsafe { std::mem::zeroed() };
             info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
             unsafe {
                 SetInformationJobObject(
